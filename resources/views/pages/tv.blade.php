@@ -166,7 +166,7 @@ body {
   function courtNo(m) { var d = /\d+/.exec((m.court && m.court.name) || ''); return d ? +d[0] : 999; }
   function courtKey(m) { return m.court ? String(m.court.court_id || m.court.name) : ''; }
   /** "Court 4" -> "4 kortas"; "Skycop 1" stays as named in Tournated. */
-  function courtTitle(name) { var m = /^court\s*(\d+)$/i.exec(name || ''); return m ? m[1] + ' kortas' : (name || ''); }
+  function courtTitle(name) { name = String(name || '').replace(/\s+[-–]\s+.+$/, ''); var m = /^court\s*(\d+)$/i.exec(name); return m ? m[1] + ' kortas' : name; } // "1 Kortas - Padelio namai" -> "1 Kortas": the screen title already names the venue
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function key(s) {
     s = String(s || '');

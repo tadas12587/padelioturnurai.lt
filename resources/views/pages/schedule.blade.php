@@ -736,6 +736,8 @@ window.PushUI = (function () {
     var n = name.match(/\d+/);
     return n ? 'Kortas ' + n[0] : (name || 'Kortas nepaskirtas');
   }
+  // Two-venue days ("1 Kortas - Padelio namai" / "1 Kortas - Padel Spot"): keep each venue's courts together.
+  function courtVenue(name) { var v = /\s[-–]\s(.+)$/.exec(name || ''); return v ? v[1] : ''; }
   function courtNumber(m) { var n = ((m.court && m.court.name) || '').match(/\d+/); return n ? +n[0] : 999; }
 
   var CLUB_COLORS = ['#E9805C', '#E06FA3', '#A578E0', '#E0A34A', '#5FC98A', '#6FA8E0'];
@@ -1032,7 +1034,7 @@ window.PushUI = (function () {
     }
     var courts = {};
     today.forEach(function (m) { (courts[m.court.name] = courts[m.court.name] || []).push(m); });
-    var names = Object.keys(courts).sort(function (a, b) { return courtNumber(courts[a][0]) - courtNumber(courts[b][0]); });
+    var names = Object.keys(courts).sort(function (a, b) { return courtVenue(a).localeCompare(courtVenue(b)) || courtNumber(courts[a][0]) - courtNumber(courts[b][0]); });
 
     var html = '<div class="section" style="margin-top:4px"><span>Kortai · ' + hhmm(now.min) + '</span></div>';
     names.forEach(function (c) {
