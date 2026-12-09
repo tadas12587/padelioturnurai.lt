@@ -89,6 +89,9 @@ class TournamentSync
         }
 
         [$matches, $source] = $this->matches($tournamentId, ! empty($teams), $warnings);
+        if ($source === 'graphql') {
+            $matches = self::keepKnown($matches, $existing['matches'] ?? []);
+        }
         $ties = array_values(array_map([self::class, 'tieShape'], array_filter($matches, [self::class, 'isTieRow'])));
         $matches = array_values(array_filter($matches, fn ($m) => ! self::isTieRow($m)));
         $matches = self::inferTieClubs($matches, $ties);
@@ -141,6 +144,34 @@ class TournamentSync
         }
 
         return ['source' => $source, 'matches' => count($matches), 'warnings' => $warnings];
+    }
+
+    /**
+     * GraphQL rows can come without players, category or round (12228, API
+     * outage 2026-12-09: every match lost its pairs). Lay them over the rows we
+     * already have, so an outage never blanks what is known. GraphQL's score
+     * order can only be trusted together with its own players, so without them
+     * the known result stays too.
+     */
+    private static function keepKnown(array $matches, array $previous): array
+    {
+        $before = array_column($previous, null, 'match_id');
+
+        return array_map(function (array $m) use ($before) {
+            $old = $before[$m['match_id']] ?? null;
+            if (! $old) {
+                return $m;
+            }
+            if (count($m['participants']) < count($old['participants'] ?? [])) {
+                foreach (['participants', 'sets', 'winner_side'] as $key) {
+                    $m[$key] = $old[$key] ?? $m[$key];
+                }
+            }
+            // GraphQL's `name` is the match label ("13th place"), not the category
+            $m['division'] = $old['division'] ?? $m['division'];
+
+            return array_filter($m, fn ($v) => $v !== null) + $old + $m;
+        }, $matches);
     }
 
     /**

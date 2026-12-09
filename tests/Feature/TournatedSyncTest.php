@@ -112,6 +112,29 @@ class TournatedSyncTest extends TestCase
         $this->assertNotNull($flipped['team1']['title']);
     }
 
+    public function test_outage_fallback_without_players_keeps_known_pairs(): void
+    {
+        $this->fakeApi();
+        $this->artisan('tournated:sync', ['tournament' => ['10210']])->assertSuccessful();
+        $before = collect(ScheduleSnapshot::first()->payload['matches'])->firstWhere('match_id', 1301361);
+
+        Http::swap(new HttpFactory);
+        Http::fake([
+            'api.test/*' => Http::response('', 503),
+            'gql.test/*' => Http::response(['data' => ['tournamentAllMatches' => ['matchesArray' => [['matches' => [[
+                'id' => 1301361, 'date' => '2026-11-07', 'time' => '12:15', 'status' => 'completed', 'teamScore' => '6:0 6:0', 'name' => '13th place',
+                'court' => null, 'team1Entry' => [], 'team2Entry' => [], 'teamWinner' => [],
+            ]]]]]]]),
+        ]);
+        $this->artisan('tournated:sync', ['tournament' => ['10210']])->assertSuccessful();
+
+        $m = collect(ScheduleSnapshot::first()->payload['matches'])->firstWhere('match_id', 1301361);
+        $this->assertSame('12:15', $m['time']); // a moved time still comes through
+        foreach (['participants', 'division', 'sets', 'winner_side', 'court', 'round'] as $key) {
+            $this->assertSame($before[$key], $m[$key], $key);
+        }
+    }
+
     public function test_team_events_take_division_names_from_graphql(): void
     {
         // API rows sharing an id with the GraphQL fixture
