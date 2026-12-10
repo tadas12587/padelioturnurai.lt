@@ -2,7 +2,7 @@
 <div id="android-app-bar" hidden role="region" aria-label="Programėlė „Padelio turnyrai“"
      style="position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0E2C30;border-top:1px solid rgba(217,244,90,.35);padding:8px 12px calc(8px + env(safe-area-inset-bottom));color:#EAF3F1">
     <div style="display:flex;align-items:center;gap:10px;max-width:620px;margin:0 auto">
-        <img src="{{ route('push.icon', 192) }}" alt="" width="40" height="40" loading="lazy" style="width:40px;height:40px;border-radius:10px;flex:none">
+        <img src="{{ route('push.icon', 192) }}" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:10px;flex:none">
         <span style="flex:1;min-width:0;font-size:.875rem;line-height:1.25"><b>Padelio turnyrai</b><br><span style="color:#A9C4BE">{{ app()->getLocale() === 'en' ? 'Free app' : 'Nemokama programėlė' }}</span></span>
         <a href="{{ \App\Services\PlayStore::URL }}" target="_blank" rel="noopener" data-days="60"
            style="flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#D9F45A;color:#17230a;font-weight:700;font-size:.875rem;text-decoration:none">{{ app()->getLocale() === 'en' ? 'Install' : 'Atsisiųsti' }}</a>
