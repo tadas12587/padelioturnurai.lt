@@ -26,3 +26,7 @@ Schedule::call(function () {
     \App\Models\PushSubscription::where('updated_at', '<', now()->subDays(60))->delete();
     \App\Models\PushMessage::where('created_at', '<', now()->subDays(30))->delete();
 })->dailyAt('04:10')->name('push-prune');
+
+// Google Play: start inviting Android visitors once the app's store page is public.
+Schedule::call(fn () => \App\Services\PlayStore::check())
+    ->everyTenMinutes()->name('play-store-check')->when(fn () => ! \App\Services\PlayStore::isLive());

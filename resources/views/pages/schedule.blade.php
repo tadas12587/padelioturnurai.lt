@@ -526,7 +526,7 @@
   </footer>
 </div>
 
-{{-- iPhone in Safari: once, a few seconds in, explain why the App Store app is handier.
+{{-- iPhone in Safari, and Android once the app is on Google Play: once, a few seconds in, explain why the App Store app is handier.
      Not shown in the home-screen web app, nor when the app itself opened this page (?app=1). --}}
 <div class="app-dim" id="app-dim" hidden></div>
 <dialog class="app-sheet" id="app-sheet" aria-labelledby="app-sheet-title">
@@ -553,13 +553,18 @@
 <script>
 window.AppPromo = (function () {
   var URL = 'https://apps.apple.com/lt/app/padelio-turnyrai/id6833871129';
+  var PLAY_URL = @json(\App\Services\PlayStore::isLive() ? \App\Services\PlayStore::URL : null);
   var KEY = 'appPromo:until';
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   // the app opens this page with ?app=1 – remember it for the rest of that browser session
   var fromApp = /[?&]app=1(&|$)/.test(location.search);
   try { if (fromApp) sessionStorage.setItem('fromApp', '1'); else fromApp = sessionStorage.getItem('fromApp') === '1'; } catch (e) {}
+  var isAndroid = /Android/i.test(navigator.userAgent);
   var active = isIOS && !standalone && !fromApp;
+  // Android only once the app is public on Google Play; there web notifications
+  // also work in the browser, so "Mano" keeps its own button instead of inline()
+  var offer = active || (isAndroid && !!PLAY_URL && !standalone && !fromApp);
 
   function snooze(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} }
   function snoozed() { try { return Date.now() < Number(localStorage.getItem(KEY) || 0); } catch (e) { return false; } }
@@ -570,7 +575,12 @@ window.AppPromo = (function () {
     dim.hidden = true;
     snooze(days);
   }
-  if (active && !snoozed() && typeof sheet.show === 'function') {
+  if (isAndroid && PLAY_URL) {
+    var get = sheet.querySelector('[data-app-get]');
+    get.href = PLAY_URL;
+    get.lastChild.textContent = 'Atsisiųsti iš „Google Play“';
+  }
+  if (offer && !snoozed() && typeof sheet.show === 'function') {
     setTimeout(function () {
       if (snoozed()) return;
       dim.hidden = false;

@@ -295,6 +295,10 @@
 
     </script>
 
+    @if(\App\Services\PlayStore::isLive())
+        @include('partials.android-app-bar')
+    @endif
+
     @stack('scripts')
 </body>
 </html>
