@@ -8,13 +8,13 @@
         <div class="py-12 text-center">
             <div class="text-gold text-sm tracking-[0.3em] uppercase font-semibold mb-4">Privatumas · Privacy</div>
             <h1 class="text-4xl md:text-5xl font-black text-white">Privatumo politika</h1>
-            <p class="text-gray-500 mt-4">Galioja nuo 2026-11-12 · Svetainė padelioturnyrai.lt ir programėlė „Padelio turnyrai“</p>
+            <p class="text-gray-500 mt-4">Galioja nuo 2026-12-10 · Svetainė padelioturnyrai.lt ir programėlė „Padelio turnyrai“</p>
         </div>
 
         <article class="bg-dark-card border border-dark-border p-8 md:p-12 space-y-8 text-gray-300 leading-relaxed">
             <section class="space-y-3">
                 <h2 class="text-xl font-bold text-white">Trumpai</h2>
-                <p>Programėlė ir svetainės grafiko puslapis veikia be paskyrų: neprašome vardo, el. pašto, telefono, vietos ar nuotraukų. Nenaudojame reklamos, analitikos ar sekimo įrankių ir duomenų neparduodame.</p>
+                <p>Programėlė ir svetainės grafiko puslapis veikia be paskyrų: neprašome vardo, el. pašto, telefono, vietos ar nuotraukų. Nenaudojame reklamos tinklų, analitikos ar sekimo įrankių ir duomenų neparduodame. Svetainės grafiko puslapyje rodome pagrindinio partnerio „FinalSet“ nuorodą. Ji jūsų duomenų nerenka, tik pažymi, kad į partnerio svetainę atėjote iš mūsų.</p>
             </section>
 
             <section class="space-y-3">
@@ -61,7 +61,7 @@
 
             <section class="space-y-3" lang="en">
                 <h2 class="text-xl font-bold text-white">English summary</h2>
-                <p>The “Padelio turnyrai” app and the schedule pages on padelioturnyrai.lt work without accounts. We do not ask for your name, email, phone number, location or photos, and we use no advertising, analytics or tracking.</p>
+                <p>The “Padelio turnyrai” app and the schedule pages on padelioturnyrai.lt work without accounts. We do not ask for your name, email, phone number, location or photos, and we use no advertising networks, analytics or tracking. The schedule pages show a link to our main partner FinalSet; it collects no data about you and only tells the partner that the visit came from our site.</p>
                 <p>When you turn on notifications, we store only what is needed to send match alerts: the push token issued by Apple, Google or your browser; the selected tournament and role (player or spectator); the player names you picked (yourself, or the players you follow), which are already public in the tournament entry list; the platform; and the texts of sent notifications to avoid duplicates. The legal basis is your consent, which you can withdraw at any time by turning notifications off.</p>
                 <p>Data is stored on our website server in the European Union (hosted by freehosting.lt) and delivered only through Expo, Apple Push Notification service, Google Firebase Cloud Messaging or your browser’s push service. They receive only the token and the message text. Tournament schedules, results and entry lists come from the Tournated tournament system (play.padel.lt) and are public.</p>
                 <p>Device records are deleted when you turn notifications off or uninstall the app, and automatically after 60 days of inactivity. Notification texts are deleted after 30 days. App settings are stored only on your phone. The app is not directed to children under 13.</p>

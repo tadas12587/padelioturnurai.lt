@@ -381,6 +381,18 @@
   .gtable td.pts { font-weight: 800; color: var(--ink); }
   .section-sub { font-family: var(--display); font-size: 0.95rem; font-weight: 700; margin: 18px 0 10px; }
   .empty { color: var(--muted); font-size: 0.92rem; padding: 32px 0; text-align: center; line-height: 1.5; }
+  /* ---------- main partner: one quiet line; after the last match a small card ---------- */
+  .partner { margin-top: 32px; }
+  .partner a { text-decoration: none; color: var(--ink-soft); }
+  .partner img { display: block; width: 125px; height: 12px; flex: none; }
+  .partner .line { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; font-size: 0.8rem; }
+  .partner .card { display: block; padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .partner .card b { display: block; margin: 14px 0 4px; font-family: var(--display); font-size: 1.1rem; color: var(--ink); text-wrap: balance; }
+  .partner .card span { display: block; font-size: 0.86rem; line-height: 1.45; }
+  .partner .card .go { margin-top: 12px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .partner [hidden], .partner[hidden] { display: none; }
+  .partner + footer { margin-top: 20px; }
+
   footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 16px 0 20px; font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   footer a { color: var(--ink-soft); }
 
@@ -519,6 +531,19 @@
   <div data-panel="lenteles">
     <div id="brackets-results"></div>
   </div>
+
+  @php $partnerUrl = 'https://finalset.lt/?utm_source=padelioturnyrai&utm_medium=svetaine&utm_campaign=grafikas&utm_content='; @endphp
+  <aside class="partner" id="partner" aria-label="Pagrindinis partneris">
+    <a class="line" id="partner-line" href="{{ $partnerUrl }}eilute" target="_blank" rel="noopener sponsored">
+      <img src="{{ asset('images/partners/finalset-lt-tamsiam.svg') }}" alt="FinalSet" width="125" height="12"><span>Pagrindinis partneris</span>
+    </a>
+    <a class="card" id="partner-card" href="{{ $partnerUrl }}po-turnyro" target="_blank" rel="noopener sponsored" hidden>
+      <img src="{{ asset('images/partners/finalset-lt-tamsiam.svg') }}" alt="FinalSet" width="125" height="12" loading="lazy">
+      <b>Ruoškis kitam turnyrui</b>
+      <span>Raketės, kamuoliukai ir batai – pas pagrindinį mūsų partnerį.</span>
+      <span class="go">Į FinalSet parduotuvę</span>
+    </a>
+  </aside>
 
   <footer>
     <span>Grafikas gyvai iš Tournated · {{ $tName }}</span>
@@ -1567,7 +1592,19 @@ window.PushUI = (function () {
     el.classList.toggle('stale', stale);
   }
 
+  // The partner line turns into a card once the tournament is over.
+  function renderPartner() {
+    var fromApp = false;
+    try { fromApp = sessionStorage.getItem('fromApp') === '1'; } catch (e) {}
+    var last = state.matches.reduce(function (d, m) { return (m.date || '') > d ? m.date : d; }, '');
+    var over = state.matches.length > 0 && (state.matches.every(isPlayed) || (last && last < nowLocal().date));
+    document.getElementById('partner').hidden = fromApp;
+    document.getElementById('partner-line').hidden = over;
+    document.getElementById('partner-card').hidden = !over;
+  }
+
   function renderAll() {
+    renderPartner();
     indexClubImages(state.matches); indexClubImages(state.ties || []);
     renderHeader(); renderMano(); renderDabar(); renderGrid(); renderKlubai(); renderStandings(); renderGroupTables(); renderBrackets();
   }
@@ -1625,7 +1662,7 @@ window.PushUI = (function () {
       state.leaguePoints = json.league_points || state.leaguePoints;
       state.syncedAt = json.synced_at;
       var typing = document.activeElement && document.activeElement.id === 'me-search';
-      if (typing) { renderHeader(); renderDabar(); renderGrid(); renderKlubai(); renderStandings(); renderGroupTables(); renderBrackets(); } else renderAll();
+      if (typing) { renderHeader(); renderDabar(); renderGrid(); renderKlubai(); renderStandings(); renderGroupTables(); renderBrackets(); renderPartner(); } else renderAll();
       flashChanged(before, scoreMap(state.matches));
     }).catch(function () { state.lastFetchOk = false; renderHeader(); });
   }
