@@ -860,7 +860,8 @@ window.PushUI = (function () {
       ? clubBadge(team.title, 30) + '<div class="row-text"><b>' + esc(team.title) + '</b><span>' + namesHtml + '</span></div>'
       : '<div class="row-text"><b>' + namesHtml + '</b></div>';
     return '<div class="match-row' + (won ? ' winner' : '') + '">' + head +
-      (hasSets ? '<div class="set-scores">' + setNumbers(m.sets, side) + '</div>' : '') + '</div>';
+      (hasSets ? '<div class="set-scores">' + setNumbers(m.sets, side) + '</div>'
+        : (m.is_walkover && won ? '<div class="set-scores"><span class="set-cell won" title="Laimėta be žaidimo">W.O.</span></div>' : '')) + '</div>';
   }
 
   function matchCard(m, me) {
@@ -1402,6 +1403,7 @@ window.PushUI = (function () {
         var a = side === 1 ? s.side1 : s.side2, b = side === 1 ? s.side2 : s.side1;
         return '<span class="' + ((a ?? 0) > (b ?? 0) ? 'w' : '') + '">' + esc(a ?? '') + '</span>';
       }).join('');
+      if (!sets && e.m && e.m.is_walkover && e.winner === side) sets = '<span class="w" title="Laimėta be žaidimo">W.O.</span>';
       html += '<div class="bs' + cls + '"><span class="bn">' + label + '</span><span class="bsets">' + sets + '</span></div>';
     });
     return html + '</div>';
