@@ -90,7 +90,7 @@ GQL;
             'sets' => $sets,
             'winner_side' => $trueWinner ?? MatchShape::winnerFromSets($sets),
             'is_bye' => (bool) ($m['isBye'] ?? false),
-            'is_walkover' => (bool) ($m['isWalkover'] ?? false),
+            'is_walkover' => (bool) ($m['isWalkover'] ?? false) || MatchShape::impliedWalkover($trueWinner, $sets, $m),
             'is_disqualified' => (bool) ($m['isDisqualified'] ?? false),
             'is_match_tie' => (bool) ($m['isMatchTie'] ?? false),
             'is_match_in_progress' => (bool) ($m['isMatchInProgress'] ?? false),

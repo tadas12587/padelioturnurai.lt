@@ -30,7 +30,7 @@ class MatchShape
             'sets' => $sets,
             'winner_side' => $m['winner_side'] ?? self::winnerFromSets($sets),
             'is_bye' => (bool) ($m['is_bye'] ?? false),
-            'is_walkover' => (bool) ($m['is_walkover'] ?? false),
+            'is_walkover' => (bool) ($m['is_walkover'] ?? false) || self::impliedWalkover($m['winner_side'] ?? null, $sets, $m),
             'is_disqualified' => (bool) ($m['is_disqualified'] ?? false),
             'is_match_tie' => (bool) ($m['is_match_tie'] ?? false),
             'is_match_in_progress' => (bool) ($m['is_match_in_progress'] ?? false),
@@ -55,6 +55,19 @@ class MatchShape
         }
 
         return ['side' => $side, 'name' => $name, 'surname' => $surname];
+    }
+
+    /**
+     * Tournated's manager shows "Walkover" for a completed match that has a
+     * winner but no score, yet its API leaves is_walkover false (seen on
+     * 12228, 2026-12-13) — treat that combination as a walkover too.
+     */
+    public static function impliedWalkover(?int $winner, array $sets, array $m): bool
+    {
+        return $winner !== null && $sets === []
+            && ($m['status'] ?? null) === 'completed'
+            && empty($m['is_bye']) && empty($m['isBye'])
+            && empty($m['is_disqualified']) && empty($m['isDisqualified']);
     }
 
     public static function winnerFromSets(array $sets): ?int
